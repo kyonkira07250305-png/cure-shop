@@ -1,14 +1,17 @@
 'use strict';
 
-const CACHE = 'cure-shop-card-guide-v1';
+const CACHE = 'cure-shop-mesoceutical-care-v1';
 const SHELL = [
   './',
   './index.html',
-  './shop.js?v=card-guide',
+  './shop.js?v=mesoceutical-care',
   './manifest.json',
   './assets/cure-logo.jpg',
   './assets/cure-home-aqua.jpg',
   './assets/serum.png',
+  './assets/vc-serum-31.svg',
+  './assets/nano-white-serum.webp',
+  './assets/stemcycle-essence-lotion.webp',
   './assets/lotion.png',
   './assets/mask.png',
   './assets/uv.png',

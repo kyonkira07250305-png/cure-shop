@@ -121,6 +121,43 @@ const PRODUCTS = [
     blurb: '30g・税込8,250円',
     detail: '内容量 30g',
   },
+  {
+    id: 'vc-serum-31',
+    name: 'メソシューティカル VCセラム31',
+    cat: 'ホームケア',
+    concern: 'セラム',
+    volume: '15mL',
+    price: 20185,
+    consultationOnly: true,
+    tone: 'mist',
+    image: 'assets/vc-serum-31.svg',
+    blurb: 'ピュアビタミンC配合の美容液',
+    detail: '内容量15mL。店頭でお肌の状態や使い方をご相談いただけます。',
+  },
+  {
+    id: 'nano-white-serum',
+    name: 'メソシューティカル ナノホワイトセラム',
+    cat: 'ホームケア',
+    concern: 'セラム',
+    price: 15675,
+    consultationOnly: true,
+    tone: 'mist',
+    image: 'assets/nano-white-serum.webp',
+    blurb: 'メソシューティカルの美容液',
+    detail: '店頭でお肌の状態や使い方をご相談いただけます。',
+  },
+  {
+    id: 'stemcycle-essence-lotion',
+    name: 'R.CODE ステムサイクル エッセンスローション',
+    cat: 'ホームケア',
+    concern: '化粧水',
+    price: 15730,
+    consultationOnly: true,
+    tone: 'mist',
+    image: 'assets/stemcycle-essence-lotion.webp',
+    blurb: 'メソシューティカル R.CODEの化粧水',
+    detail: '店頭でお肌の状態や使い方をご相談いただけます。',
+  },
 ];
 
 const FILTERS = ['すべて', 'マスク', 'セラム', '化粧水', '乳液', 'クリーム', 'UV', 'クレンジング', '洗顔'];
@@ -208,6 +245,7 @@ function setQty(id, qty) {
 }
 
 function addToCart(id) {
+  if (product(id)?.consultationOnly) return;
   const cart = readCart();
   const row = cart.find((item) => item.id === id);
   if (row) row.qty = Math.min(9, row.qty + 1);
@@ -272,7 +310,7 @@ function paintGrid() {
         <p class="blurb">${esc(item.blurb.replace(/。(?=税込)/, ' ・ ').replace(/(円)。$/, '$1'))}</p>
         <div class="buy">
           <p class="price">${yen(item.price)}<small>税込</small></p>
-          <button type="button" data-add="${esc(item.id)}">カートに入れる</button>
+          ${item.consultationOnly ? `<button type="button" data-open="${esc(item.id)}">詳細を見る</button>` : `<button type="button" data-add="${esc(item.id)}">カートに入れる</button>`}
         </div>
       </div>
     </article>
@@ -328,14 +366,15 @@ function paintDetail() {
   box.innerHTML = `
     <div class="detail-card" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
       <button type="button" class="text close-detail" data-close-detail>閉じる</button>
-      <div class="swatch lg ${esc(item.tone)}"><span class="mark">${esc(item.name)}</span>${item.volume ? `<span class="vol">${esc(item.volume)}</span>` : ''}</div>
+      <div class="swatch lg ${item.consultationOnly ? 'has-photo' : esc(item.tone)}">${item.consultationOnly ? `<img class="product-photo" src="${esc(item.image)}" alt="${esc(item.name)}">` : `<span class="mark">${esc(item.name)}</span>`}${item.volume ? `<span class="vol">${esc(item.volume)}</span>` : ''}</div>
       <p class="eyebrow">${esc(item.cat)}</p>
       <h2 id="detailTitle">${esc(item.name)}</h2>
       <p class="price">${yen(item.price)}<small>税込</small></p>
       <p>${esc(item.detail)}</p>
       ${item.id === 'serum' || item.id === 'mask' || item.id === 'lotion' ? '<p class="fine">当店は、HITOYURAI製品およびダーマベル製品の正規代理店です。代理店規約により、楽天、アマゾン、Yahooなどの外部サイトへの転売は禁止されています。外部サイトでお見かけの際は、粗悪品の恐れがございますので、お気をつけくださいませ。</p>' : ''}
+      ${item.consultationOnly ? `<p><a href="mailto:${esc(ORDER_EMAIL)}?subject=${encodeURIComponent(item.name + 'の購入相談')}">購入について相談する</a></p>` : `
       <p class="fine">${item.ship ? '店頭受け取りと配送が選べます。' : 'この商品は店頭でのご利用です。配送はできません。'}</p>
-      <button type="button" data-add="${esc(item.id)}">カートに入れる</button>
+      <button type="button" data-add="${esc(item.id)}">カートに入れる</button>`}
     </div>
   `;
 }
