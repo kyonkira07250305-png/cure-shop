@@ -1,10 +1,10 @@
 'use strict';
 
-const CACHE = 'cure-shop-mesoceutical-care-v6';
+const CACHE = 'cure-shop-mesoceutical-care-v7';
 const SHELL = [
   './',
   './index.html',
-  './shop.js?v=mesoceutical-care-v6',
+  './shop.js?v=mesoceutical-care-v7',
   './manifest.json',
   './assets/cure-logo.jpg',
   './assets/cure-home-aqua.jpg',
@@ -12,6 +12,7 @@ const SHELL = [
   './assets/vc-serum-31.svg',
   './assets/bo-vc31-set.jpg',
   './assets/mesoceutical-3piece-set.jpg',
+  './assets/control-wash.jpg',
   './assets/nano-white-serum.webp',
   './assets/stemcycle-essence-lotion.webp',
   './assets/lotion.png',
