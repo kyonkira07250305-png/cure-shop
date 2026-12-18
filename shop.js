@@ -12,8 +12,6 @@ const PRODUCTS = [
     ship: true,
     tone: 'cream',
     image: 'assets/mask.png',
-    payUrl: 'https://web.online.airpayment.jp/payment?planId=PLOVbtZHrSQP6W0AOv',
-    payNote: '1個・税込10,780円',
     blurb: '220g。税込10,780円。',
     detail: '内容量は220gです。店頭受け取りと配送が選べます。表示価格は税込10,780円です。',
   },
@@ -27,7 +25,6 @@ const PRODUCTS = [
     ship: true,
     tone: 'mist',
     image: 'assets/serum.png',
-    payUrl: 'https://web.online.airpayment.jp/payment?planId=PLdCZgUapV82KlgCRE',
     blurb: '15g。税込10,780円。',
     detail: '内容量は15gです。店頭受け取りと配送が選べます。表示価格は税込10,780円です。',
   },
@@ -41,8 +38,6 @@ const PRODUCTS = [
     ship: true,
     tone: 'mist',
     image: 'assets/lotion.png',
-    payUrl: 'https://web.online.airpayment.jp/payment?planId=PLN70ucwUmkrXw0CNz',
-    payNote: '1本・税込8,250円',
     blurb: '120ml。税込8,250円。',
     detail: '内容量は120mlです。店頭受け取りと配送が選べます。表示価格は税込8,250円です。',
   },
@@ -56,8 +51,6 @@ const PRODUCTS = [
     ship: true,
     tone: 'sun',
     image: 'assets/uv.png',
-    payUrl: 'https://web.online.airpayment.jp/payment?planId=PL1BzRnKTj5kAWhTI8',
-    payNote: '1本・税込3,300円',
     blurb: '日焼け止めUVクリーム。税込3,300円。',
     detail: 'エクソソーム入りの日焼け止めUVクリームです。内容量は30gです。店頭受け取りと配送が選べます。表示価格は税込3,300円です。',
   },
@@ -71,8 +64,6 @@ const PRODUCTS = [
     ship: true,
     tone: 'foam',
     image: 'assets/cleanse.png',
-    payUrl: 'https://web.online.airpayment.jp/payment?planId=PLUTwHt4TaWKjc910G',
-    payNote: '1本・税込3,300円',
     blurb: '100g。税込3,300円。',
     detail: '内容量は100gです。店頭受け取りと配送が選べます。表示価格は税込3,300円です。',
   },
@@ -86,8 +77,6 @@ const PRODUCTS = [
     ship: true,
     tone: 'wash',
     image: 'assets/wash.png',
-    payUrl: 'https://web.online.airpayment.jp/payment?planId=PLy0aAoGvTQH91EnnJ',
-    payNote: '1本・税込3,300円',
     blurb: '100g。税込3,300円。',
     detail: '内容量は100gです。店頭受け取りと配送が選べます。表示価格は税込3,300円です。',
   },
@@ -101,8 +90,6 @@ const PRODUCTS = [
     ship: true,
     tone: 'mist',
     image: 'assets/milky-lotion.jpg',
-    payUrl: 'https://web.online.airpayment.jp/payment?planId=PLT7uRBCoQdTtrSnLI',
-    payNote: '1本・税込8,250円',
     blurb: '80mL・税込8,250円',
     detail: '内容量 80mL',
   },
@@ -116,8 +103,6 @@ const PRODUCTS = [
     ship: true,
     tone: 'cream',
     image: 'assets/premium-cream.jpg',
-    payUrl: 'https://web.online.airpayment.jp/payment?planId=PLvHymqS5KggcRYaN2',
-    payNote: '1個・税込8,250円',
     blurb: '30g・税込8,250円',
     detail: '内容量 30g',
   },
@@ -131,7 +116,6 @@ const PRODUCTS = [
     consultationOnly: true,
     tone: 'mist',
     image: 'assets/control-wash.jpg',
-    consultationPayUrl: 'https://web.online.airpayment.jp/payment?planId=PLgzvQgrL1iwqBfB7G',
     blurb: '炭酸を含む濃密泡で皮脂や汚れを洗い流す洗顔料。',
     detail: '内容量140g。濃密泡で肌をやさしく洗い上げます。店頭でお肌の状態や使い方をご相談のうえご購入いただけます。商品画像はイメージです。',
   },
@@ -145,7 +129,6 @@ const PRODUCTS = [
     consultationOnly: true,
     tone: 'mist',
     image: 'assets/mesoceutical-3piece-set.jpg',
-    consultationPayUrl: 'https://web.online.airpayment.jp/payment?planId=PLbzPmDJU6bZe2TA72',
     blurb: 'ステムサイクル エッセンスローション・ナノホワイトセラム・VCセラム31の3点セット。',
     detail: 'メソシューティカルの化粧水と美容液2種を組み合わせたホームケアセットです。店頭でお肌の状態や使い方をご相談のうえご購入いただけます。商品画像はイメージです。',
   },
@@ -159,7 +142,6 @@ const PRODUCTS = [
     consultationOnly: true,
     tone: 'mist',
     image: 'assets/bo-vc31-set.jpg',
-    consultationPayUrl: 'https://web.online.airpayment.jp/payment?planId=PLIqktNB9c5ZaKC70t',
     blurb: 'バクチオール配合のBOセラムと、ピュアビタミンC配合のVCセラム31の2本セット。',
     detail: 'BOセラム10mL・VCセラム31 15mL。ハリ・ツヤのある健やかな肌を目指すホームケアセットです。店頭でお肌の状態や使い方をご相談のうえご購入いただけます。商品画像はイメージです。',
   },
@@ -173,7 +155,6 @@ const PRODUCTS = [
     consultationOnly: true,
     tone: 'mist',
     image: 'assets/vc-serum-31.svg',
-    consultationPayUrl: 'https://web.online.airpayment.jp/payment?planId=PLXYqZWUEbOHV9P2G9',
     blurb: 'ピュアビタミンC配合の美容液',
     detail: '内容量15mL。店頭でお肌の状態や使い方をご相談いただけます。',
   },
@@ -186,7 +167,6 @@ const PRODUCTS = [
     consultationOnly: true,
     tone: 'mist',
     image: 'assets/nano-white-serum.webp',
-    consultationPayUrl: 'https://web.online.airpayment.jp/payment?planId=PLCmwnotSkO0KGOGY5',
     blurb: 'メソシューティカルの美容液',
     detail: '店頭でお肌の状態や使い方をご相談いただけます。',
   },
@@ -199,7 +179,6 @@ const PRODUCTS = [
     consultationOnly: true,
     tone: 'mist',
     image: 'assets/stemcycle-essence-lotion.webp',
-    consultationPayUrl: 'https://web.online.airpayment.jp/payment?planId=PLqyKfzKmydHubrF5Q',
     blurb: 'メソシューティカル R.CODEの化粧水',
     detail: '店頭でお肌の状態や使い方をご相談いただけます。',
   },
@@ -329,17 +308,13 @@ function paintFilters() {
   }).join('');
 }
 
-function payBlock(item) {
-  if (!item.payUrl) return '';
-  const amount = Number(item.price).toLocaleString('ja-JP');
-  const note = item.payNote || `1本・税込${amount}円`;
-  return `<div class="payment">
-    <a class="pay" href="${esc(item.payUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(item.name)}のクレジットカード決済">クレジットカード決済</a>
-    <p class="fine">${esc(note)}</p>
-  </div>`;
-}
+const BANK_PAYMENT_GUIDE = 'お支払いは銀行振込のみです。注文メールを確認後、お店から振込先をご案内します。ご入金確認後に発送いたします。';
+const DELIVERY_GUIDE = 'できるだけ新しい商品をお届けするため、在庫は少量ずつ管理しております。商品によってはお取り寄せとなる場合がございます。発送から到着まで1週間前後は見ていただきますようお願いいたします。';
 
-const CARD_PAYMENT_GUIDE = 'クレジットカード決済は、商品1点ずつのお支払いです。複数の商品をクレジットカードでまとめてお支払いの場合は、まとめたQRをご用意しますので、お問い合わせください。';
+function consultationOrderUrl(item) {
+  const body = ['Cureオンラインショップへの注文（カウンセリング済み）', item.name + '　' + yen(item.price) + '（税込・1点）', '', '数量：', 'お名前：', '電話番号：', '受け取り希望（配送／店頭）：', '配送希望の場合の郵便番号・住所：', '支払い方法：銀行振込', '振込先・送料等のご案内をお願いします。'].join('\r\n');
+  return 'mailto:' + ORDER_EMAIL + '?subject=' + encodeURIComponent(item.name + 'の銀行振込注文') + '&body=' + encodeURIComponent(body);
+}
 
 function paintGrid() {
   const list = PRODUCTS.filter((item) => filter === 'すべて' || item.concern === filter);
@@ -378,9 +353,7 @@ function paintDrawer() {
   $('shipNote').textContent = remain <= 0
     ? '配送は送料無料です。店頭受け取りも送料はありません。'
     : `配送は送料${yen(SHIPPING_FEE)}です。あと${yen(remain)}で送料無料。店頭受け取りは送料なし。`;
-  $('drawerBody').innerHTML = (lines.some((line) => line.payUrl)
-    ? `<p class="fine">${CARD_PAYMENT_GUIDE}</p>`
-    : '') + lines.map((line) => `
+  $('drawerBody').innerHTML = `<p class="fine">${BANK_PAYMENT_GUIDE}</p>` + lines.map((line) => `
     <article class="line">
       <div class="mini ${line.image ? 'has-photo' : esc(line.tone)}" aria-hidden="true">${line.image ? `<img src="${esc(line.image)}" alt="">` : ''}</div>
       <div>
@@ -393,7 +366,6 @@ function paintDrawer() {
         </div>
       </div>
       <button type="button" class="text" data-remove="${esc(line.id)}">削除</button>
-      ${payBlock(line)}
     </article>
   `).join('');
   $('pickupNote').hidden = !needsPickup(lines);
@@ -417,7 +389,9 @@ function paintDetail() {
       <p class="price">${yen(item.price)}<small>税込</small></p>
       <p>${esc(item.detail)}</p>
       ${item.id === 'serum' || item.id === 'mask' || item.id === 'lotion' ? '<p class="fine">当店は、HITOYURAI製品およびダーマベル製品の正規代理店です。代理店規約により、楽天、アマゾン、Yahooなどの外部サイトへの転売は禁止されています。外部サイトでお見かけの際は、粗悪品の恐れがございますので、お気をつけくださいませ。</p>' : ''}
-      ${item.consultationPayUrl ? `<div class="payment"><p class="fine">店頭カウンセリングがお済みのお客様専用のお支払いです。</p><a class="pay" href="${esc(item.consultationPayUrl)}" target="_blank" rel="noopener noreferrer">カウンセリング済みの方・Airペイでお支払い</a></div>` : ''}
+      <p class="fine">${BANK_PAYMENT_GUIDE}</p>
+      <p class="fine">${DELIVERY_GUIDE}</p>
+      ${item.consultationOnly ? `<div class="payment"><p class="fine">店頭カウンセリングがお済みのお客様専用のご注文です。振込先・送料等は注文内容確認後にご案内します。</p><a class="pay" href="${esc(consultationOrderUrl(item))}">カウンセリング済みの方・銀行振込のご注文</a></div>` : ''}
       ${item.consultationOnly ? `<p><a href="mailto:${esc(ORDER_EMAIL)}?subject=${encodeURIComponent(item.name + 'の購入相談')}">購入について相談する</a></p>` : `
       <p class="fine">${item.ship ? '店頭受け取りと配送が選べます。' : 'この商品は店頭でのご利用です。配送はできません。'}</p>
       <button type="button" data-add="${esc(item.id)}">カートに入れる</button>`}
@@ -449,14 +423,7 @@ function paintCheckout() {
   mount.innerHTML = lines.map((line) => `
     <div class="sum-line"><span>${esc(line.name)} × ${line.qty}</span><strong>${yen(line.price * line.qty)}</strong></div>
   `).join('') + `<div class="sum-line"><span>商品合計</span><strong>${yen(bill.subtotal)}</strong></div><div class="sum-line"><span>送料</span><strong>${shipLabel}</strong></div><div class="sum-line total"><span>合計</span><strong>${yen(bill.total)}</strong></div>`;
-  const payable = lines.filter((line) => line.payUrl);
-  if (payable.length) {
-    mount.innerHTML += `<section aria-labelledby="cardPaymentTitle">
-      <h3 id="cardPaymentTitle">クレジットカード決済</h3>
-      <p class="fine">${CARD_PAYMENT_GUIDE}</p>
-      ${payable.map((line) => `<div><strong>${esc(line.name)}</strong>${payBlock(line)}</div>`).join('')}
-    </section>`;
-  }
+  mount.innerHTML += '<p class="fine">' + BANK_PAYMENT_GUIDE + '</p>' + (isDelivery ? '<p class="fine">' + DELIVERY_GUIDE + '</p>' : '');
   $('receiveHint').textContent = onlyShop
     ? '施術チケットが入っているので、受け取りは店頭のみです。'
     : bill.shipping === 0 && isDelivery
@@ -476,7 +443,8 @@ function paintThanks(order) {
     <p>${esc(order.name)} 様${order.phone ? ' ・ ' + esc(order.phone) : ''}</p>
     ${order.address ? `<p>配送先　〒${esc(order.postalCode)} <span style="white-space:pre-line">${esc(order.address)}</span></p>` : ''}
     ${order.note ? `<p>ご要望：${esc(order.note)}</p>` : ''}
-    <p class="fine">メールアプリが開いたら、内容をご確認のうえ送信してください。お店からの返信をお待ちください。</p>
+    <p class="fine">メールアプリが開いたら、内容をご確認のうえ送信してください。お店から振込先をメールでご案内します。</p>
+    ${order.address ? `<p class="fine">${DELIVERY_GUIDE}</p>` : ''}
   `;
   $('orderMail').href = orderMailUrl(order);
 }
@@ -544,7 +512,6 @@ function placeOrder(form) {
   const phone = String(data.get('phone') || '').trim();
   const email = String(data.get('email') || '').trim();
   const receive = String(data.get('receive') || 'shop');
-  const pay = String(data.get('pay') || 'shop');
   const note = String(data.get('note') || '').trim().slice(0, 400);
   if (name.length < 1 || name.length > 40) {
     announce('お名前を入力してください');
@@ -590,7 +557,7 @@ function placeOrder(form) {
     postalCode,
     address,
     receiveLabel: receive === 'delivery' ? '配送希望' : '店頭受け取り',
-    payLabel: pay === 'transfer' ? '振込案内を希望' : '店頭でお支払い',
+    payLabel: '銀行振込（注文後に振込先をご案内）',
     note,
     items: lines.map((line) => ({ id: line.id, name: line.name, price: line.price, qty: line.qty })),
     subtotal: bill.subtotal,

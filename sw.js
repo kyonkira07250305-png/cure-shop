@@ -1,10 +1,10 @@
 'use strict';
 
-const CACHE = 'cure-shop-mesoceutical-care-v7';
+const CACHE = 'cure-shop-bank-transfer-v8';
 const SHELL = [
   './',
   './index.html',
-  './shop.js?v=mesoceutical-care-v7',
+  './shop.js?v=bank-transfer-v8',
   './manifest.json',
   './assets/cure-logo.jpg',
   './assets/cure-home-aqua.jpg',

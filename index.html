@@ -253,7 +253,8 @@ textarea{min-height:90px;resize:vertical}
     </div>
   </section>
   <section class="wrap">
-    <p class="fine shop-guide">配送をご希望の場合は、カートに入れて注文メールをお送りください。</p>
+    <p class="fine shop-guide">お支払いは銀行振込のみです。注文メールをお送りいただいた後、振込先をメールでご案内いたします。</p>
+    <p class="fine shop-guide">できるだけ新しい商品をお届けするため、在庫は少量ずつ管理しております。商品によってはお取り寄せとなる場合がございます。ご入金確認後に発送いたします。発送から到着まで1週間前後は見ていただきますようお願いいたします。</p>
     <div class="filters" id="filters"></div>
     <div class="grid" id="grid"></div>
     <aside class="notice">
@@ -269,7 +270,7 @@ textarea{min-height:90px;resize:vertical}
   <div class="panel">
     <button type="button" class="text" data-view="shop">← 商品に戻る</button>
     <h2>ご注文</h2>
-    <p class="fine">内容をご確認のうえ、メールアプリからお店へ注文メールをお送りください。お支払い方法は、お店からご案内いたします。</p>
+    <p class="fine">内容をご確認のうえ、メールアプリからお店へ注文メールをお送りください。お支払いは銀行振込のみです。注文確認後、お店から振込先をメールでご案内いたします。</p>
     <div id="checkoutLines"></div>
     <form id="checkoutForm">
       <label for="name">氏名</label>
@@ -291,11 +292,8 @@ textarea{min-height:90px;resize:vertical}
         <label for="address">配送先住所</label>
         <textarea id="address" name="address" autocomplete="shipping street-address" maxlength="250" rows="3" placeholder="都道府県・市区町村・番地・建物名・部屋番号" disabled></textarea>
       </div>
-      <label for="pay">お支払い</label>
-      <select id="pay" name="pay">
-        <option value="shop">店頭でお支払い</option>
-        <option value="transfer">振込案内を希望</option>
-      </select>
+      <label>お支払い方法</label>
+      <p>銀行振込（注文後にメールで振込先をご案内）</p>
       <label for="note">ご要望（任意）</label>
       <textarea id="note" name="note" maxlength="400" placeholder="来店希望日、のしなど"></textarea>
       <div class="actions">
@@ -341,7 +339,7 @@ textarea{min-height:90px;resize:vertical}
 </aside>
 <div id="detail" class="detail hidden"></div>
 <p id="live" role="status"></p>
-<script src="shop.js?v=mesoceutical-care-v7"></script>
+<script src="shop.js?v=bank-transfer-v8"></script>
 <script>
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
