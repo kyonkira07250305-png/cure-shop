@@ -171,6 +171,7 @@ const PRODUCTS = [
     consultationOnly: true,
     tone: 'mist',
     image: 'assets/stemcycle-essence-lotion.webp',
+    consultationPayUrl: 'https://web.online.airpayment.jp/payment?planId=PLqyKfzKmydHubrF5Q',
     blurb: 'メソシューティカル R.CODEの化粧水',
     detail: '店頭でお肌の状態や使い方をご相談いただけます。',
   },
