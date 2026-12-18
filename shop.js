@@ -145,6 +145,7 @@ const PRODUCTS = [
     consultationOnly: true,
     tone: 'mist',
     image: 'assets/vc-serum-31.svg',
+    consultationPayUrl: 'https://web.online.airpayment.jp/payment?planId=PLXYqZWUEbOHV9P2G9',
     blurb: 'ピュアビタミンC配合の美容液',
     detail: '内容量15mL。店頭でお肌の状態や使い方をご相談いただけます。',
   },
