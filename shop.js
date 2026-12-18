@@ -114,6 +114,7 @@ const PRODUCTS = [
     volume: '140g',
     price: 8415,
     consultationOnly: true,
+    ship: true,
     tone: 'mist',
     image: 'assets/control-wash.jpg',
     blurb: '炭酸を含む濃密泡で皮脂や汚れを洗い流す洗顔料。',
@@ -127,6 +128,7 @@ const PRODUCTS = [
     volume: '3点セット',
     price: 51590,
     consultationOnly: true,
+    ship: true,
     tone: 'mist',
     image: 'assets/mesoceutical-3piece-set.jpg',
     blurb: 'ステムサイクル エッセンスローション・ナノホワイトセラム・VCセラム31の3点セット。',
@@ -140,6 +142,7 @@ const PRODUCTS = [
     volume: '10mL + 15mL',
     price: 37366,
     consultationOnly: true,
+    ship: true,
     tone: 'mist',
     image: 'assets/bo-vc31-set.jpg',
     blurb: 'バクチオール配合のBOセラムと、ピュアビタミンC配合のVCセラム31の2本セット。',
@@ -153,6 +156,7 @@ const PRODUCTS = [
     volume: '15mL',
     price: 20185,
     consultationOnly: true,
+    ship: true,
     tone: 'mist',
     image: 'assets/vc-serum-31.svg',
     blurb: 'ピュアビタミンC配合の美容液',
@@ -165,6 +169,7 @@ const PRODUCTS = [
     concern: 'セラム',
     price: 15675,
     consultationOnly: true,
+    ship: true,
     tone: 'mist',
     image: 'assets/nano-white-serum.webp',
     blurb: 'メソシューティカルの美容液',
@@ -177,6 +182,7 @@ const PRODUCTS = [
     concern: '化粧水',
     price: 15730,
     consultationOnly: true,
+    ship: true,
     tone: 'mist',
     image: 'assets/stemcycle-essence-lotion.webp',
     blurb: 'メソシューティカル R.CODEの化粧水',
@@ -269,7 +275,7 @@ function setQty(id, qty) {
 }
 
 function addToCart(id) {
-  if (product(id)?.consultationOnly) return;
+  if (!product(id)) return;
   const cart = readCart();
   const row = cart.find((item) => item.id === id);
   if (row) row.qty = Math.min(9, row.qty + 1);
@@ -310,11 +316,6 @@ function paintFilters() {
 
 const BANK_PAYMENT_GUIDE = 'お支払いは銀行振込のみです。注文メールを確認後、お店から振込先をご案内します。ご入金確認後に発送いたします。';
 const DELIVERY_GUIDE = '発送から到着まで1週間前後は見ていただきますようお願いいたします。';
-
-function consultationOrderUrl(item) {
-  const body = ['Cureオンラインショップへの注文（カウンセリング済み）', item.name + '　' + yen(item.price) + '（税込・1点）', '', '数量：', 'お名前：', '電話番号：', '受け取り希望（配送／店頭）：', '配送希望の場合の郵便番号・住所：', '支払い方法：銀行振込', '振込先・送料等のご案内をお願いします。'].join('\r\n');
-  return 'mailto:' + ORDER_EMAIL + '?subject=' + encodeURIComponent(item.name + 'の銀行振込注文') + '&body=' + encodeURIComponent(body);
-}
 
 function paintGrid() {
   const list = PRODUCTS.filter((item) => filter === 'すべて' || item.concern === filter);
@@ -391,7 +392,7 @@ function paintDetail() {
       ${item.id === 'serum' || item.id === 'mask' || item.id === 'lotion' ? '<p class="fine">当店は、HITOYURAI製品およびダーマベル製品の正規代理店です。代理店規約により、楽天、アマゾン、Yahooなどの外部サイトへの転売は禁止されています。外部サイトでお見かけの際は、粗悪品の恐れがございますので、お気をつけくださいませ。</p>' : ''}
       <p class="fine">${BANK_PAYMENT_GUIDE}</p>
       <p class="fine">${DELIVERY_GUIDE}</p>
-      ${item.consultationOnly ? `<div class="payment"><p class="fine">店頭カウンセリングがお済みのお客様専用のご注文です。振込先・送料等は注文内容確認後にご案内します。</p><a class="pay" href="${esc(consultationOrderUrl(item))}">カウンセリング済みの方・銀行振込のご注文</a></div>` : ''}
+      ${item.consultationOnly ? `<div class="payment"><p class="fine">店頭カウンセリングがお済みのお客様専用のご注文です。</p><button type="button" data-add="${esc(item.id)}">カウンセリング済みの方・カートに入れる</button></div>` : ''}
       ${item.consultationOnly ? `<p><a href="mailto:${esc(ORDER_EMAIL)}?subject=${encodeURIComponent(item.name + 'の購入相談')}">購入について相談する</a></p>` : `
       <p class="fine">${item.ship ? '店頭受け取りと配送が選べます。' : 'この商品は店頭でのご利用です。配送はできません。'}</p>
       <button type="button" data-add="${esc(item.id)}">カートに入れる</button>`}
@@ -408,6 +409,11 @@ function paintCheckout() {
     return;
   }
   $('checkoutForm').classList.remove('hidden');
+  const consultation = lines.some(line => line.consultationOnly);
+  $('consultationFields').hidden = !consultation;
+  $('consultationConfirmed').disabled = !consultation;
+  $('consultationConfirmed').required = consultation;
+  if (!consultation) $('consultationConfirmed').checked = false;
   const delivery = $('receive').querySelector('option[value="delivery"]');
   const onlyShop = needsPickup(lines);
   delivery.disabled = onlyShop;
@@ -440,6 +446,7 @@ function paintThanks(order) {
     <ul>${items}</ul>
     <p>商品合計 ${yen(order.subtotal ?? order.total)} / 送料 ${order.shipping ? yen(order.shipping) : order.address ? '無料' : 'なし（店頭受け取り）'} / 合計 ${yen(order.total)}</p>
     <p>${esc(order.receiveLabel)} / ${esc(order.payLabel)}</p>
+    ${order.consultationConfirmed ? '<p>メソシューティカル：店頭カウンセリング済み</p>' : ''}
     <p>${esc(order.name)} 様${order.phone ? ' ・ ' + esc(order.phone) : ''}</p>
     ${order.address ? `<p>配送先　〒${esc(order.postalCode)} <span style="white-space:pre-line">${esc(order.address)}</span></p>` : ''}
     ${order.note ? `<p>ご要望：${esc(order.note)}</p>` : ''}
@@ -465,6 +472,7 @@ function orderMailUrl(order) {
     `受け取り　${order.receiveLabel}`,
     ...(order.address ? [`郵便番号　${order.postalCode}`, `配送先住所　${order.address}`] : []),
     `お支払い　${order.payLabel}`,
+    ...(order.consultationConfirmed ? ['メソシューティカル：店頭カウンセリング済み'] : []),
     ...(order.note ? [`ご要望　${order.note}`] : []),
   ].join('\r\n');
   return `mailto:${ORDER_EMAIL}?subject=${encodeURIComponent(`Cureショップ注文 ${order.id}`)}&body=${encodeURIComponent(body)}`;
@@ -513,6 +521,12 @@ function placeOrder(form) {
   const email = String(data.get('email') || '').trim();
   const receive = String(data.get('receive') || 'shop');
   const note = String(data.get('note') || '').trim().slice(0, 400);
+  const consultation = lines.some(line => line.consultationOnly);
+  if (consultation && data.get('consultationConfirmed') !== 'yes') {
+    announce('店頭カウンセリング済みであることを確認してください');
+    form.elements.consultationConfirmed.focus();
+    return;
+  }
   if (name.length < 1 || name.length > 40) {
     announce('お名前を入力してください');
     form.elements.name.focus();
@@ -559,6 +573,7 @@ function placeOrder(form) {
     receiveLabel: receive === 'delivery' ? '配送希望' : '店頭受け取り',
     payLabel: '銀行振込（注文後に振込先をご案内）',
     note,
+    consultationConfirmed: consultation,
     items: lines.map((line) => ({ id: line.id, name: line.name, price: line.price, qty: line.qty })),
     subtotal: bill.subtotal,
     shipping: bill.shipping,

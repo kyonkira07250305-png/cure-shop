@@ -282,15 +282,18 @@ textarea{min-height:90px;resize:vertical}
       <p class="fine">お店からのご連絡と、注文メールの送信に使います。</p>
       <label for="receive">受け取り</label>
       <select id="receive" name="receive">
+        <option value="delivery" selected>配送希望</option>
         <option value="shop">店頭受け取り</option>
-        <option value="delivery">配送希望</option>
       </select>
       <p class="fine" id="receiveHint"></p>
       <div id="deliveryFields" hidden>
-        <label for="postalCode">郵便番号</label>
+        <label for="postalCode">郵便番号（配送時必須）</label>
         <input id="postalCode" name="postalCode" autocomplete="shipping postal-code" inputmode="numeric" maxlength="8" placeholder="1234567" disabled>
-        <label for="address">配送先住所</label>
+        <label for="address">配送先住所（配送時必須）</label>
         <textarea id="address" name="address" autocomplete="shipping street-address" maxlength="250" rows="3" placeholder="都道府県・市区町村・番地・建物名・部屋番号" disabled></textarea>
+      </div>
+      <div id="consultationFields" hidden>
+        <label for="consultationConfirmed" style="display:flex;align-items:center;gap:8px"><input id="consultationConfirmed" type="checkbox" name="consultationConfirmed" value="yes" disabled style="width:auto">メソシューティカル購入前の店頭カウンセリングを受けました（必須）</label>
       </div>
       <label>お支払い方法</label>
       <p>銀行振込（注文後にメールで振込先をご案内）</p>
@@ -339,7 +342,7 @@ textarea{min-height:90px;resize:vertical}
 </aside>
 <div id="detail" class="detail hidden"></div>
 <p id="live" role="status"></p>
-<script src="shop.js?v=bank-transfer-v9"></script>
+<script src="shop.js?v=unified-order-v10"></script>
 <script>
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
