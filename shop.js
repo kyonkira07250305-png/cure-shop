@@ -122,6 +122,20 @@ const PRODUCTS = [
     detail: '内容量 30g',
   },
   {
+    id: 'bo-vc31-serum-set',
+    name: 'メソシューティカル BOセラム＆VCセラム31セット',
+    cat: 'ホームケア',
+    concern: 'セラム',
+    volume: '10mL + 15mL',
+    price: 37366,
+    consultationOnly: true,
+    tone: 'mist',
+    image: 'assets/bo-vc31-set.jpg',
+    consultationPayUrl: 'https://web.online.airpayment.jp/payment?planId=PLIqktNB9c5ZaKC70t',
+    blurb: 'バクチオール配合のBOセラムと、ピュアビタミンC配合のVCセラム31の2本セット。',
+    detail: 'BOセラム10mL・VCセラム31 15mL。ハリ・ツヤのある健やかな肌を目指すホームケアセットです。店頭でお肌の状態や使い方をご相談のうえご購入いただけます。商品画像はイメージです。',
+  },
+  {
     id: 'vc-serum-31',
     name: 'メソシューティカル VCセラム31',
     cat: 'ホームケア',
@@ -372,6 +386,7 @@ function paintDetail() {
       <p class="price">${yen(item.price)}<small>税込</small></p>
       <p>${esc(item.detail)}</p>
       ${item.id === 'serum' || item.id === 'mask' || item.id === 'lotion' ? '<p class="fine">当店は、HITOYURAI製品およびダーマベル製品の正規代理店です。代理店規約により、楽天、アマゾン、Yahooなどの外部サイトへの転売は禁止されています。外部サイトでお見かけの際は、粗悪品の恐れがございますので、お気をつけくださいませ。</p>' : ''}
+      ${item.consultationPayUrl ? `<div class="payment"><p class="fine">店頭カウンセリングがお済みのお客様専用のお支払いです。</p><a class="pay" href="${esc(item.consultationPayUrl)}" target="_blank" rel="noopener noreferrer">カウンセリング済みの方・Airペイでお支払い</a></div>` : ''}
       ${item.consultationOnly ? `<p><a href="mailto:${esc(ORDER_EMAIL)}?subject=${encodeURIComponent(item.name + 'の購入相談')}">購入について相談する</a></p>` : `
       <p class="fine">${item.ship ? '店頭受け取りと配送が選べます。' : 'この商品は店頭でのご利用です。配送はできません。'}</p>
       <button type="button" data-add="${esc(item.id)}">カートに入れる</button>`}
