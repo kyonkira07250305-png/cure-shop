@@ -158,6 +158,7 @@ const PRODUCTS = [
     consultationOnly: true,
     tone: 'mist',
     image: 'assets/nano-white-serum.webp',
+    consultationPayUrl: 'https://web.online.airpayment.jp/payment?planId=PLCmwnotSkO0KGOGY5',
     blurb: 'メソシューティカルの美容液',
     detail: '店頭でお肌の状態や使い方をご相談いただけます。',
   },
