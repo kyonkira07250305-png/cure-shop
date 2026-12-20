@@ -188,9 +188,23 @@ const PRODUCTS = [
     blurb: 'メソシューティカル R.CODEの化粧水',
     detail: '店頭でお肌の状態や使い方をご相談いただけます。',
   },
+  {
+    id: 'shiratama-bright',
+    name: 'メソシューティカル インサイド シラタマブライト',
+    cat: 'インナーケア',
+    concern: 'サプリメント',
+    volume: '90粒入',
+    price: 15336,
+    consultationOnly: true,
+    ship: true,
+    tone: 'mist',
+    image: 'assets/shiratama-bright.jpg',
+    blurb: '毎日の美容を内側からサポートするサプリメント。',
+    detail: '内容量90粒。酵母エキス末、ビタミンC、パイナップル果実抽出物を配合。1日3粒を目安に、水などと一緒に噛まずにお召し上がりください。食物アレルギーのある方、治療中の方、妊娠・授乳中の方は医師にご相談ください。店頭カウンセリングを受けた方がご購入いただけます。商品画像はイメージです。',
+  },
 ];
 
-const FILTERS = ['すべて', 'マスク', 'セラム', '化粧水', '乳液', 'クリーム', 'UV', 'クレンジング', '洗顔'];
+const FILTERS = ['すべて', 'マスク', 'セラム', '化粧水', '乳液', 'クリーム', 'UV', 'クレンジング', '洗顔', 'サプリメント'];
 const CART_KEY = 'cure-ec-cart';
 const ORDER_EMAIL = 'kyon.kira.0725.0305@gmail.com';
 const ORDER_KEY = 'cure-ec-orders';
