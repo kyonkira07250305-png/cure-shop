@@ -1,13 +1,16 @@
 'use strict';
 
-const CACHE = 'cure-shop-unified-order-v14';
+const CACHE = 'cure-shop-showcase-v15';
 const SHELL = [
   './',
   './index.html',
-  './shop.js?v=unified-order-v14',
+  './shop.js?v=showcase-v15',
   './manifest.json',
   './assets/cure-logo.jpg',
   './assets/cure-home-aqua.jpg',
+  './assets/cure-product-showcase.webp',
+  './assets/milky-lotion.jpg',
+  './assets/premium-cream.jpg',
   './assets/serum.png',
   './assets/vc-serum-31.svg',
   './assets/bo-vc31-set.jpg',

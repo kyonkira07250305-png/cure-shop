@@ -359,12 +359,54 @@ function paintFilters() {
 const BANK_PAYMENT_GUIDE = 'お支払いは銀行振込のみです。注文メールを確認後、お店から振込先をご案内します。ご入金確認後に発送いたします。';
 const DELIVERY_GUIDE = '発送から到着まで1週間前後は見ていただきますようお願いいたします。';
 
+// Display the original product pixels on a shared Cure showcase.
+// The masks only hide the former background; product images and catalog stay unchanged.
+const SHOWCASE_CUTOUTS = {
+  'mask': [1, ["31.2,9.1 31.7,8.9 68.4,8.9 68.8,9.4 68.8,90.9 68.5,91.3 31.4,91.3 31.1,90.9"]],
+  'serum': [1, ["45.3,13.0 46.6,11.2 49.3,10.5 51.6,10.5 54.1,11.4 55,13.4 55,28.8 58.6,28.8 58.8,39.9 60.1,41.4 60.3,44.7 60.3,84.9 59.2,86.3 55.7,86.9 44.5,86.9 40.7,86.1 39.6,84.8 39.6,44.8 40.9,41.8 41.7,40.1 41.7,28.8 45.3,28.8"]],
+  'lotion': [1, ["42,7.1 44,6.4 56.8,6.4 58.2,7.2 58.3,27.8 57.4,29.7 60.1,30.6 60.4,86.5 59.1,87.6 54,88.2 45.8,88.2 40.2,87.5 39.7,86.6 39.7,30.8 42.2,29.7 41.9,27.9"]],
+  'uv': [1, ["28.2,13.5 44.4,13.5 44.4,87.8 28.2,87.8","51.1,15.6 73,15.6 72,19.8 70.6,25.8 69.2,34.2 68.2,45.8 68.5,68.5 68.6,86.7 67.2,87.9 54,87.9 53,86.8 53,69.7 54,67.6 54.1,49 53,35.4 51.7,24.3 50,17.9"]],
+  'cleanse': [1, ["34.4,9.6 65.8,9.6 66.8,10.7 65.5,17 64.2,22.6 62.7,32.3 61.3,47.3 60.5,62 60.4,74.6 60.8,76 60.8,85.7 59.3,87.4 56.5,87.7 43.4,87.7 40.4,87 39.3,85.6 39.3,74.6 39.7,73.7 39.6,60.2 38.6,45.0 37.3,32.2 36,23.3 34.1,15.1 33.9,10.7"]],
+  'wash': [1, ["34.2,11.5 64.7,11.5 65.5,12.2 65.0,16.8 63.7,22.7 62.3,32.8 60.7,47.0 59.9,64.2 60,74.0 60.9,75.5 60.9,84.8 59.7,86.0 56.5,86.8 44.2,86.8 40.8,86.0 39.2,84.8 39.2,75.5 40,74.0 40.1,64.2 39.3,47 37.8,32.8 36.5,22.7 34.9,16.8"]],
+  'milky-lotion': [1, ["39.5,7.0 41.2,6.3 58.6,6.3 60.3,7.0 60.4,32.0 59.3,35.1 62.4,36.4 62.9,84.9 61.8,86.5 56.9,87.0 43.1,87.0 38.0,86.5 37.1,85.0 37.1,36.4 40.1,35.1 39.5,32.0"]],
+  'premium-cream': [1, ["34.4,17.8 40,15.4 49.8,14.8 60,15.6 66.5,17.9 70.2,22 73.7,28.5 76.5,36.6 78.1,43.7 78.2,49.5 77,55.7 75.3,62.4 71.7,70.7 68.2,76.6 66.1,79 60.5,82.1 50,83.6 40,82.1 33.3,79.5 30,75.7 26.2,68.8 23.1,61.2 21.3,53.3 21.1,46.4 22.8,38.7 25.2,30.4 29.1,23.1"]],
+  'rcode-control-wash': [1.5, ["43.5,5.7 45.6,4.9 54.6,4.9 56.1,5.7 56.2,83.0 55,84.6 49.9,85.2 44.7,84.7 43.5,83.3"]],
+  'mesoceutical-3piece-set': [1.5, ["22.2,6.2 23.7,5.3 31.9,5.3 33.2,6.2 33.2,26.1 32.5,27.2 32.7,29.2 33.4,30.1 33.4,79.1 32.7,80 23.1,80 22.2,79.1","36.6,22.7 47.7,22.7 47.5,27.5 46.8,34.5 46.3,48.8 46.1,63.0 46.7,64.0 46.6,78.4 45.5,80.1 40.0,80.1 39,78.9 39,64.1 39.8,62.8 39.8,48.2 38.6,34.5 37.5,27.4","47.9,17.5 59.4,17.5 62.7,18.8 62.7,78.1 59.4,80.1 49.2,80.1 47.9,79.3","70.1,28.4 71,27.4 73.6,27.4 74.6,28.6 74.7,39.8 76.3,40.5 76.5,49.4 75.8,50.8 77.4,53.4 78.5,56.9 78.5,78.8 77.5,80.1 66.6,80.1 65.5,79 65.6,57 66.2,53.9 68.1,50.8 67.4,49.4 67.5,40.5 70.1,39.6"]],
+  'bo-vc31-serum-set': [1.5, ["36.7,17.8 37.9,17.0 39.6,17.0 41.0,18.9 41.1,33.7 44.4,34.0 44.4,46.1 43.2,47.5 44.0,50.6 45.9,53.2 46.1,86 44.8,87.5 32.7,87.5 31.2,85.3 31.2,54 33.1,50.8 34.1,47.5 32.3,46.2 32.3,34.1 35.6,33.7 35.7,19.6","56.1,9.2 57.4,8.2 59.6,8.2 61.2,9.7 62.5,13.0 62.7,25.4 65.8,25.8 65.8,37.8 64.4,39.3 65.8,43.6 67.9,46.5 68.2,85.8 67.1,87.6 52.1,87.6 50.8,85.7 50.8,46.9 52.6,43.3 53.8,39.1 52.5,37.8 52.5,25.7 55.6,25.4 55.6,12.6"]],
+  'vc-serum-31': [1, ["45.1,12.3 46.7,10.7 49,10.2 51.5,10.2 53.9,11.4 55.2,13.9 55.2,28.0 58.8,28.3 58.8,40.0 57.3,41.6 58.1,44.6 61.0,47.8 62.4,51.7 62.5,79.7 61.9,81.4 59.1,82.2 41.5,82.2 38.3,81.3 37.1,79.7 37.1,51.7 38.3,47.8 41.2,44.6 42,41.6 40.2,40 40.2,28.3 44.7,28.0"]],
+  'nano-white-serum': [1, ["30.7,20.4 47.7,20.4 46.5,26.6 45.5,34.4 44.3,47.8 43.9,65.3 44.5,68.4 44.2,80.1 43,81 34.4,81 33.6,80 33.5,68.2 34.4,66.1 34.4,48 33.7,34.5 32.4,26.5","47.7,14.1 67.2,13.7 72.5,15.4 72.5,78.5 67.3,81.3 48,81.3"]],
+  'stemcycle-essence-lotion': [1, ["42.1,6.8 44.5,6.3 55.6,6.3 57.8,7.1 57.8,26.4 57.0,27.4 57.1,29.1 58.2,30.3 58.2,80.2 57.1,81.9 42.5,81.9 41.4,80.4 41.4,30.3 42.5,29.1 42.5,27.4 42.0,26.4"]],
+  'shiratama-bright': [1, ["35.1,19.8 64.7,19.8 65.1,29.3 64.2,30.4 61.5,31.1 61.5,34.3 64.3,37.0 66.5,43.2 66.6,76.7 65.4,80.7 62,82 56,83 44,83 37.5,82.0 34.1,80.5 33.1,76.7 33.2,43.2 35.5,37.0 38.2,34.1 38.2,31.2 35.1,30.2"]],
+  'b3-serum': [1, ["46.0,20.5 47.5,19.4 50.2,19.4 52.6,20.4 54.1,22.7 54.1,37.4 58.3,38 58.3,48.8 56.6,50.7 58,52.8 59.4,55.1 59.4,84.5 58.3,86.2 42.7,86.7 41.3,85.1 41.3,55.1 42.6,52.8 43.9,50.7 41.9,48.8 41.9,38 45.4,37.4 45.4,23"]],
+  'fa-serum-advanced': [1, ["45.3,20.8 47.2,19.5 50.2,19.2 52.8,20.4 54.6,22.8 54.6,36.6 59.4,37.3 59.4,49.2 57.5,50.2 58.7,54.4 60.5,57.9 61,63.2 61,83.9 59.9,86.2 56.6,87 43.4,87 40.2,86.2 39.0,84.4 39.0,63 39.5,57.9 41.4,54.4 42.5,50.2 40.6,49.2 40.6,37.3 45.0,36.6 45.0,22.8"]]
+};
+
+function showcaseImage(item, alt = '') {
+  const spec = SHOWCASE_CUTOUTS[item.id];
+  if (!spec) return `<img class="product-photo" src="${esc(item.image)}" alt="${esc(alt)}">`;
+  const [ratio, paths] = spec;
+  const coords = paths.flatMap(path => path.split(' ').map(p => p.split(',').map(Number)));
+  const minX = Math.min(...coords.map(p => p[0])), maxX = Math.max(...coords.map(p => p[0]));
+  const minY = Math.min(...coords.map(p => p[1])), maxY = Math.max(...coords.map(p => p[1]));
+  const fullHeight = Math.min(52 / ((maxY - minY) / 100), 47 / ((maxX - minX) / 100 * ratio));
+  const fullWidth = fullHeight * ratio;
+  const targetX = (maxX - minX) * ratio / (maxY - minY) > 0.75 ? 66 : 63;
+  const left = targetX - fullWidth * (minX + maxX) / 200;
+  const top = 75.5 - fullHeight * maxY / 100;
+  const position = `left:${left.toFixed(3)}%;top:${top.toFixed(3)}%;width:${fullWidth.toFixed(3)}%;height:${fullHeight.toFixed(3)}%`;
+  const images = paths.map((path, i) => {
+    const mask = path.split(' ').map(p => p.split(',').map(v => v + '%').join(' ')).join(',');
+    return `<img class="showcase-cutout" src="${esc(item.image)}" alt="${i === 0 ? esc(alt) : ''}" style="${position};clip-path:polygon(${mask})" decoding="async">`;
+  }).join('');
+  return `<span class="showcase-stage"><span class="showcase-product">${images}</span></span>`;
+}
+
 function paintGrid() {
   const list = PRODUCTS.filter((item) => filter === 'すべて' || item.concern === filter);
   $('grid').innerHTML = list.length ? list.map((item) => `
     <article class="card">
       <button type="button" class="swatch ${item.image ? 'has-photo' : esc(item.tone)}" data-open="${esc(item.id)}" aria-label="${esc(item.name)}の詳細">
-        ${item.image ? `<img class="product-photo" src="${esc(item.image)}" alt="">` : `<span class="mark">${esc(item.name)}</span>`}
+        ${item.image ? showcaseImage(item) : `<span class="mark">${esc(item.name)}</span>`}
         ${item.volume ? `<span class="vol">${esc(item.volume)}</span>` : ''}
       </button>
       <div class="card-body">
@@ -398,7 +440,7 @@ function paintDrawer() {
     : `配送は送料${yen(SHIPPING_FEE)}です。あと${yen(remain)}で送料無料。店頭受け取りは送料なし。`;
   $('drawerBody').innerHTML = `<p class="fine">${BANK_PAYMENT_GUIDE}</p>` + lines.map((line) => `
     <article class="line">
-      <div class="mini ${line.image ? 'has-photo' : esc(line.tone)}" aria-hidden="true">${line.image ? `<img src="${esc(line.image)}" alt="">` : ''}</div>
+      <div class="mini ${line.image ? 'has-photo' : esc(line.tone)}" aria-hidden="true">${line.image ? showcaseImage(line) : ''}</div>
       <div>
         <h3>${esc(line.name)}</h3>
         <p>${yen(line.price)}<span>${line.ship ? '配送可' : '店頭のみ'}</span></p>
@@ -426,7 +468,7 @@ function paintDetail() {
   box.innerHTML = `
     <div class="detail-card" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
       <button type="button" class="text close-detail" data-close-detail>閉じる</button>
-      <div class="swatch lg ${item.consultationOnly ? 'has-photo' : esc(item.tone)}">${item.consultationOnly ? `<img class="product-photo" src="${esc(item.image)}" alt="${esc(item.name)}">` : `<span class="mark">${esc(item.name)}</span>`}${item.volume ? `<span class="vol">${esc(item.volume)}</span>` : ''}</div>
+      <div class="swatch lg ${item.image ? 'has-photo' : esc(item.tone)}">${item.image ? showcaseImage(item, item.name) : `<span class="mark">${esc(item.name)}</span>`}${item.volume ? `<span class="vol">${esc(item.volume)}</span>` : ''}</div>
       <p class="eyebrow">${esc(item.cat)}</p>
       <h2 id="detailTitle">${esc(item.name)}</h2>
       <p class="price">${yen(item.price)}<small>税込</small></p>

@@ -129,6 +129,22 @@ a{color:var(--water-deep)}
 .swatch.has-photo{position:relative;padding:0;min-height:0;overflow:hidden;background:#f4fbfd}
 .swatch .product-photo{width:100%;aspect-ratio:1;object-fit:cover;display:block}
 .swatch.has-photo .vol{position:absolute;right:12px;bottom:12px;margin:0}
+
+/* Shared Cure showcase. The original packaging is clipped and displayed without resampling its labels. */
+.showcase-stage{
+  display:block;position:relative;width:100%;aspect-ratio:1;overflow:hidden;
+  isolation:isolate;background:#d9f0fa url("assets/cure-product-showcase.webp") right center / cover no-repeat;
+}
+.showcase-product{
+  position:absolute;inset:0;pointer-events:none;
+  filter:drop-shadow(1px 3px 2px rgba(32,77,99,.25));
+}
+.showcase-stage .showcase-cutout{
+  position:absolute;display:block;max-width:none;max-height:none;object-fit:fill;
+}
+.mini .showcase-product{filter:none}
+.swatch.has-photo .vol{z-index:1}
+
 .mark{font-size:22px;line-height:1.4;font-weight:600;color:#164866}
 .vol{align-self:flex-end;background:rgba(255,255,255,.78);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--water-deep)}
 .cream{background:radial-gradient(circle at 18% 16%, #fff 0 18px, transparent 42px), linear-gradient(160deg,#f4fbff,#c5e8f8)}
@@ -342,7 +358,7 @@ textarea{min-height:90px;resize:vertical}
 </aside>
 <div id="detail" class="detail hidden"></div>
 <p id="live" role="status"></p>
-<script src="shop.js?v=unified-order-v14"></script>
+<script src="shop.js?v=showcase-v15"></script>
 <script>
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
